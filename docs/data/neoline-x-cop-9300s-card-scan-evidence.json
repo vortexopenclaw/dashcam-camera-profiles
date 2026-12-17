@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "camera_id": "neoline-9300s",
+  "recording_attribution": "Vortex Radar’s test unit",
+  "identity": {
+    "manufacturer": "Neoline",
+    "model": "X-COP 9300s",
+    "official_url": "https://neoline.com/product-neoline-x-cop-9300s/",
+    "firmware": null,
+    "firmware_provenance": "Not recorded in the scan"
+  },
+  "submission": {
+    "route": "Dashcam Card Scanner private intake",
+    "received": "2026-12-17",
+    "scan_completed": true,
+    "owner_declared_channels": 1,
+    "owner_parking_mode": "off",
+    "owner_quality": "unknown"
+  },
+  "inventory": {
+    "files": 8,
+    "media_entries": 4,
+    "recordings": 2,
+    "excluded_mp4_named_entries_without_video_metadata": 2,
+    "root_support_files_not_published": 4,
+    "folders": [
+      {
+        "path": "Driving",
+        "mp4_entries": 4
+      },
+      {
+        "path": "Event",
+        "files": 0
+      },
+      {
+        "path": "Parking",
+        "files": 0
+      }
+    ]
+  },
+  "filename_grammar": {
+    "Driving": "INF_YYYYMMDD_HHMMSS.MP4",
+    "observed_clock": "unset camera clock; filename dates are not recording times"
+  },
+  "boundaries": [
+    "Owner confirmed both recordings are short clips from briefly powering on the camera; their metadata and the folder structure are valid.",
+    "Short clips do not establish the configured loop length.",
+    "Original filenames, timestamps and support files are kept private.",
+    "Separate from the 2026-10-08 archive clips in archive-20261008-evidence.json."
+  ],
+  "samples": [
+    {
+      "sample_id": "sample-01",
+      "folder": "Driving",
+      "channel": "front",
+      "mode": "driving",
+      "file_size_bytes": 5718765,
+      "duration_seconds": 2.533333333333333,
+      "width": 1920,
+      "height": 1080,
+      "playback_fps": 30.0,
+      "codec": "H.264",
+      "video_bitrate_kbps": 16966.174736842106,
+      "container_bitrate_kbps": null
+    },
+    {
+      "sample_id": "sample-02",
+      "folder": "Driving",
+      "channel": "front",
+      "mode": "driving",
+      "file_size_bytes": 25652565,
+      "duration_seconds": 11.933333333333334,
+      "width": 1920,
+      "height": 1080,
+      "playback_fps": 30.0,
+      "codec": "H.264",
+      "video_bitrate_kbps": 16776.21318435754,
+      "container_bitrate_kbps": null
+    }
+  ]
+}

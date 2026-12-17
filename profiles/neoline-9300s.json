@@ -3,21 +3,71 @@
   "schema_version": "1.0",
   "id": "neoline-9300s",
   "manufacturer": "Neoline",
-  "model": "9300s",
+  "model": "X-COP 9300s",
   "evidence": {
-    "level": "technical-sample",
-    "status": "reference_only",
-    "confidence": "measured sample",
-    "note": "Measured owner-attributed archive clips, not a complete card scan. Original card folder layout remains unverified."
+    "level": "card-validated",
+    "status": "observed card folder structure and individual video headers",
+    "confidence": "Owner-submitted Card Scanner report; Vortex Radar test unit",
+    "note": "Folder layout and Driving filename grammar from one completed card scan with two short power-on clips. Earlier archive clips remain a separate cohort. Firmware and quality setting were not recorded."
   },
-  "channel_variants": [],
+  "channel_variants": [
+    {
+      "channels": 1,
+      "roles": [
+        "front"
+      ],
+      "variant": null,
+      "validation": "official single-camera specification and owner-declared 1-channel scan"
+    }
+  ],
   "recording": {
-    "driving_folders": [],
-    "parking_folders": [],
-    "other_folders": [],
+    "driving_folders": [
+      {
+        "path": "Driving",
+        "mode": "driving",
+        "importable": true,
+        "validation": "app_submission_card_inventory",
+        "notes": [
+          "Two short power-on clips observed. Two 4 KB MP4-named entries had no readable video metadata and are not counted as recordings."
+        ]
+      }
+    ],
+    "parking_folders": [
+      {
+        "path": "Parking",
+        "mode": "parking",
+        "importable": true,
+        "validation": "app_submission_card_inventory",
+        "notes": [
+          "Present but empty on the scanned card; parking mode was off. Parking filename grammar not yet observed."
+        ]
+      }
+    ],
+    "other_folders": [
+      {
+        "path": "Event",
+        "mode": "event",
+        "importable": true,
+        "validation": "app_submission_card_inventory",
+        "notes": [
+          "Present but empty on the scanned card. Event filename grammar not yet observed."
+        ]
+      }
+    ],
     "parking_modes": []
   },
-  "filename_patterns": [],
+  "filename_patterns": [
+    {
+      "pattern": "^INF_(\\d{8})_(\\d{6})\\.MP4$",
+      "applies_to": [
+        "Driving"
+      ],
+      "modes": {},
+      "channels": {},
+      "default_channel": "front",
+      "timestamp_format": "YYYYMMDD_HHMMSS"
+    }
+  ],
   "video_samples": [
     {
       "channel": "front",
@@ -40,12 +90,28 @@
       "container": "MP4",
       "source": "reviewed archive metadata",
       "settings_note": "Archive review 2026-10-08: 3 usable sampled clips, exact video-track rates 8.191021-8.194206 Mbps. Firmware, HDR and named quality settings not retained. Rates across clips do not establish preset changes or within-clip variation. Mode and camera attribution use owner context and original-file naming, not a complete card scan. See docs/data/archive-20261008-evidence.json."
+    },
+    {
+      "channel": "front",
+      "mode": "driving",
+      "codec": "H.264",
+      "resolution": "1920x1080",
+      "fps": "30",
+      "bitrate": "16.776213-16.966175 Mbps",
+      "container": "MP4",
+      "source": "app_submission",
+      "recording_configuration": "1-channel front",
+      "settings_note": "Card scan 2026-12-17: two short power-on clips (2.53 s and 11.93 s), video-track rates. Quality setting and firmware not recorded. See docs/data/neoline-x-cop-9300s-card-scan-evidence.json."
     }
   ],
   "technical_facts": [
     {
       "label": "2026-10-08 archive review",
       "value": "6 clips sampled; 0 metadata probes incomplete. Successful measurements retained separately from incomplete probes. Archive folders are not claimed as original card folders."
+    },
+    {
+      "label": "2026-12-17 card scan",
+      "value": "Completed scan: Driving, Event and Parking folders at the card root. Driving held 2 MP4 recordings named INF_YYYYMMDD_HHMMSS.MP4; Event and Parking were empty with parking mode off. Root support files are not published."
     }
   ],
   "sources": [
@@ -53,7 +119,20 @@
       "kind": "source",
       "label": "Privacy-safe archive video metadata",
       "url": "https://github.com/vortexopenclaw/dashcam-camera-profiles/blob/main/docs/data/archive-20261008-evidence.json"
+    },
+    {
+      "kind": "source",
+      "label": "Official NEOLINE X-COP 9300s product page",
+      "url": "https://neoline.com/product-neoline-x-cop-9300s/"
+    },
+    {
+      "kind": "source",
+      "label": "Vortex Radar test unit; 2026-12-17 card scan measurements",
+      "url": "https://vortexopenclaw.github.io/dashcam-camera-profiles/data/neoline-x-cop-9300s-card-scan-evidence.json"
     }
   ],
-  "notes": []
+  "notes": [
+    "Short power-on clips are valid size, duration and bitrate measurements; they do not establish the configured loop length.",
+    "Observed filename dates reflected an unset camera clock and are not recording times."
+  ]
 }

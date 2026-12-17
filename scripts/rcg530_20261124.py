@@ -57,6 +57,9 @@ def restore_readme(data):
 TOUCHED = {'parking/measurements.json', 'parking/sources.json', 'parking/metadata.json',
            'profiles/viofo-t340.json', 'profiles/viofo-a229-ultra.json', 'docs/data/cameras.json',
            'docs/data/parking-measurements.json'}
+# Later exact allowlists chained through restore_loaded below.
+from neoline_x_cop_9300s import TOUCHED as _NEOLINE_TOUCHED  # noqa: E402
+TOUCHED |= _NEOLINE_TOUCHED
 
 
 def is_new_row(row_id):
@@ -110,6 +113,8 @@ def restore_metadata(value):
 
 
 def restore_loaded(path, value):
+    import neoline_x_cop_9300s  # exact later Neoline card-scan allowlist
+    value = neoline_x_cop_9300s.restore_loaded(path, value)
     if path == 'parking/measurements.json':
         return restore_rows(value)
     if path == 'parking/sources.json':
