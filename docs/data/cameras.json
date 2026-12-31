@@ -9509,6 +9509,11 @@
           "kind": "source",
           "label": "Privacy-safe archive video metadata",
           "url": "https://github.com/vortexopenclaw/dashcam-camera-profiles/blob/main/docs/data/archive-20261008-evidence.json"
+        },
+        {
+          "kind": "research",
+          "label": "Vortex Radar U3000 Pro parking power readings",
+          "url": "https://vortexopenclaw.github.io/dashcam-camera-profiles/data/thinkware-u3000-pro-power-evidence.json"
         }
       ],
       "technical_facts": [
@@ -9523,6 +9528,10 @@
         {
           "label": "2026-10-08 archive review",
           "value": "17 clips sampled; 0 metadata probes incomplete. Successful measurements retained separately from incomplete probes. Archive folders are not claimed as original card folders."
+        },
+        {
+          "label": "Vortex Radar parking power, firmware 1.00.06",
+          "value": "At 12.6 V with the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording; Radar 13 mA idle / 296 mA recording. Installed cameras and LTE module status not stated. Motion Detection and Time Lapse not measured yet."
         }
       ],
       "video_samples": [

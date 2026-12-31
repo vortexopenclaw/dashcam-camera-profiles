@@ -1254,5 +1254,18 @@
     "status": "no-parking-measurements",
     "notes": "Daytime rear-camera frame-grab comparison against other 4K and 2K rear cameras; no power or bitrate values.",
     "measurement_count": 0
+  },
+  {
+    "id": "vortex-owner-u3000-pro-1.00.06-12v6",
+    "post_id": null,
+    "title": "Vortex Radar Thinkware U3000 Pro parking power, firmware 1.00.06 at 12.6 V",
+    "url": "https://vortexopenclaw.github.io/dashcam-camera-profiles/data/thinkware-u3000-pro-power-evidence.json",
+    "tester": "Vortex Radar",
+    "date": null,
+    "images": [],
+    "status": "extracted",
+    "private": true,
+    "measurement_count": 4,
+    "notes": "Readings supplied by Vortex Radar and retained in the linked evidence. Watts derived. Motion Detection and Time Lapse pending."
   }
 ]

@@ -49,6 +49,7 @@ README_ADDITION = "2026-11-24 rcg530 refresh adds separate cohorts from public p
 
 def restore_readme(data):
     """Remove only the exact appended documentation paragraph."""
+    data = u3000_pro_power.restore_readme(data)
     addition = README_ADDITION.encode()
     assert data.count(addition) == 1
     return data.replace(addition, b'', 1)
@@ -62,6 +63,8 @@ from neoline_x_cop_9300s import TOUCHED as _NEOLINE_TOUCHED  # noqa: E402
 TOUCHED |= _NEOLINE_TOUCHED
 from e1_pro_s_parking_modes import TOUCHED as _E1_TOUCHED  # noqa: E402
 TOUCHED |= _E1_TOUCHED
+import u3000_pro_power  # noqa: E402  exact later owner U3000 Pro power allowlist
+TOUCHED |= u3000_pro_power.TOUCHED
 
 
 def is_new_row(row_id):
@@ -70,7 +73,7 @@ def is_new_row(row_id):
 
 def restore_rows(values, source_index=False):
     """Drop the appended rows/sources and undo only the allowlisted link/note/count changes."""
-    values = deepcopy(values)
+    values = u3000_pro_power.restore_rows(values, source_index)
     if source_index:
         values = [v for v in values if v['id'] not in NEW_SOURCE_IDS]
         for v in values:
@@ -117,6 +120,7 @@ def restore_metadata(value):
 def restore_loaded(path, value):
     import neoline_x_cop_9300s  # exact later Neoline card-scan allowlist
     import e1_pro_s_parking_modes  # exact later E1 Pro S allowlist
+    value = u3000_pro_power.restore_loaded(path, value)
     value = e1_pro_s_parking_modes.restore_loaded(path, value)
     value = neoline_x_cop_9300s.restore_loaded(path, value)
     if path == 'parking/measurements.json':
