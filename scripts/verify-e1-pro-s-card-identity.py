@@ -32,7 +32,8 @@ def main():
     pp = ROOT / 'profiles/vantrue-e1-pro-s.json'
     dp = ROOT / 'docs/data/e1-pro-s-card-identity.json'
     hp = ROOT / 'docs/data/e1-pro-s-vt-efi242-evidence.json'
-    profile = json.loads(pp.read_text())
+    # Historical checks apply to the profile before the later appended card review.
+    profile = runpy.run_path(str(ROOT / 'scripts/e1_pro_s_parking_modes.py'))['restore_profile'](json.loads(pp.read_text()))
     dossier = json.loads(dp.read_text())
     historical = json.loads(hp.read_text())
     schema = json.loads((ROOT / 'schemas/profile.schema.json').read_text())

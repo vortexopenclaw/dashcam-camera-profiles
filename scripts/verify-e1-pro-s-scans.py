@@ -23,7 +23,9 @@ def main():
     ep = ROOT / 'docs/data/e1-pro-s-vt-efi242-evidence.json'
     pp = ROOT / 'profiles/vantrue-e1-pro-s.json'
     evidence = json.loads(ep.read_text())
-    profile = json.loads(pp.read_text())
+    # Historical checks apply to the profile before the later appended card review.
+    from e1_pro_s_parking_modes import restore_profile
+    profile = restore_profile(json.loads(pp.read_text()))
     schema = json.loads((ROOT / 'schemas/profile.schema.json').read_text())
     jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker()).validate(profile)
     assert profile['id'] == evidence['model_id'] == 'vantrue-e1-pro-s'

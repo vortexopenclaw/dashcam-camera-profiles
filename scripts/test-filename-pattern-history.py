@@ -109,8 +109,8 @@ class FilenamePatternHistory(unittest.TestCase):
 
     def test_e1_pro_s_and_unrelated_paths_are_not_allowlisted(self):
         path = 'profiles/vantrue-e1-pro-s.json'
-        raw = (ROOT/path).read_bytes()
-        self.assertEqual(raw, before(path))
+        raw = encoded(restore_later(path, json.loads((ROOT/path).read_bytes())))
+        self.assertEqual(json.loads(raw), json.loads(before(path)))
         self.assertEqual(corrected_baseline(path, raw), raw)
         bad = encoded(changed(json.loads(raw), ('filename_patterns', 0, 'pattern')))
         self.assertEqual(corrected_baseline(path, bad), bad)

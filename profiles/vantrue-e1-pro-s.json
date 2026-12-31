@@ -23,14 +23,36 @@
   "filename_patterns": [
     {
       "pattern": "^(\\d{8})_(\\d{6})_(\\d{5})_([NPET])_(A)\\.(MP4|JPG)$",
-      "applies_to": ["Normal", "Parking", "Event", "Photo"],
+      "applies_to": [
+        "Normal",
+        "Parking",
+        "Event",
+        "Photo"
+      ],
       "modes": {
         "N": "N token; observed on Normal-folder card video",
         "P": "P token; observed on Parking-folder video and Photo-folder images",
         "E": "E token; historical owner-attributed media, capture behavior unverified",
         "T": "T token; historical owner-attributed media, capture behavior unverified"
       },
-      "channels": {"A": "front"},
+      "channels": {
+        "A": "front"
+      },
+      "timestamp_format": "YYYYMMDD_HHMMSS"
+    },
+    {
+      "pattern": "^(\\d{8})_(\\d{6})_(\\d{5})_([BM])_(A)\\.MP4$",
+      "applies_to": [
+        "Normal",
+        "Event"
+      ],
+      "modes": {
+        "B": "Startup clip (TurboBoot), observed in Normal",
+        "M": "Observed once in Event; manual recording assumed"
+      },
+      "channels": {
+        "A": "front"
+      },
       "timestamp_format": "YYYYMMDD_HHMMSS"
     }
   ],
@@ -74,14 +96,18 @@
         "mode": "event folder; empty in reviewed card",
         "importable": true,
         "validation": "real_card_directory_observed_empty",
-        "notes": ["Folder exists but contains no files in this card review; no trigger, pre-buffer or timing behavior inferred."]
+        "notes": [
+          "Folder exists but contains no files in this card review; no trigger, pre-buffer or timing behavior inferred."
+        ]
       },
       {
         "path": "GPS",
         "mode": "support metadata",
         "importable": false,
         "validation": "real_card_exact_settings_basename",
-        "notes": ["Exact observed marker GPS/E1PROS_Settings.ini corroborates E1 Pro S identity. GPS/E1PRO_Settings.ini is the older E1 Pro marker documented by prior source review, not a marker observed on this card or independently recovered from historical media-only samples. No settings contents or GPS payload are published."]
+        "notes": [
+          "Exact observed marker GPS/E1PROS_Settings.ini corroborates E1 Pro S identity. GPS/E1PRO_Settings.ini is the older E1 Pro marker documented by prior source review, not a marker observed on this card or independently recovered from historical media-only samples. No settings contents or GPS payload are published."
+        ]
       }
     ],
     "parking_modes": [
@@ -89,7 +115,8 @@
       "Always On Video, 1s/frame, Timelapse",
       "Always On Video, 2s/frame, Collision detection",
       "Always On Video, 2s/frame, Timelapse",
-      "Collision detection, TurboBoot enabled"
+      "Collision detection, TurboBoot enabled",
+      "Motion detection"
     ]
   },
   "sources": [
@@ -112,6 +139,11 @@
       "kind": "source",
       "label": "Offloader E1 Pro S card profile and exact-marker recognition",
       "url": "https://github.com/vortexopenclaw/dashcam-offloader/blob/main/docs/card-profiles/vantrue-e1-pro-s.md"
+    },
+    {
+      "kind": "source",
+      "label": "Parking mode recognition and VT-EFK061 card measurements",
+      "url": "https://github.com/vortexopenclaw/dashcam-camera-profiles/blob/main/docs/data/e1-pro-s-parking-mode-evidence.json"
     }
   ],
   "notes": [
@@ -120,7 +152,9 @@
     "Firmware VT-EFI242 is owner-confirmed for all five historical configurations only, not independently extracted from the card or container metadata. Quality and HDR stay unspecified unless explicitly supplied. Hardware production/prototype status is unknown.",
     "Playback duration and nominal FPS are not real elapsed capture time. Owner-reported mixed modes within files are unverified. No parking power or wake timing is measured.",
     "Normal-folder driving comparison includes only playback duration >=30 seconds and video-track bitrate >30 Mbps. Short and anomalous clips remain separate. These thresholds do not establish TurboBoot status or prove ordinary driving.",
-    "Historical E1 Pro history and rcg530 Standard HDR prototype measurements remain separate."
+    "Historical E1 Pro history and rcg530 Standard HDR prototype measurements remain separate.",
+    "A later card on VT-EFK061 adds separate motion, collision, startup and driving cohorts, and two owner-labeled clips confirm that one AOV file can switch from time-lapse to normal speed after an impact. Earlier VT-EFI242 observations and their limits are unchanged.",
+    "On the later card, the Event folder held three videos and B and M filename tokens were observed. Earlier empty-Event and N/P/E/T statements describe the earlier reviews."
   ],
   "video_samples": [
     {
@@ -326,6 +360,66 @@
       "source": "reviewed Offloader video-track metadata",
       "recording_configuration": "unspecified-collision-turboboot",
       "settings_note": "Firmware VT-EFI242; quality unspecified; HDR unspecified. 4 retained samples. Configured parking: Collision detection; AOV seconds/frame unspecified; TurboBoot enabled. Observed folder Parking, raw scanner mode event, channel front. Durations/FPS are playback only; within-file behavior unverified. Exact sample pairs in evidence, report configuration and group index 1."
+    },
+    {
+      "channel": "front",
+      "mode": "driving",
+      "codec": "H.264",
+      "resolution": "3840x2160",
+      "fps": "30",
+      "bitrate": "31.944-35.744 Mbps",
+      "container": "MP4",
+      "source": "read-only card header review",
+      "recording_configuration": "vt-efk061-platepix",
+      "settings_note": "Firmware VT-EFK061 and PlatePix, owner-reported; HDR unspecified. 107 full 60-second Normal clips."
+    },
+    {
+      "channel": "front",
+      "mode": "startup (TurboBoot)",
+      "codec": "H.264",
+      "resolution": "3840x2160",
+      "fps": "30",
+      "bitrate": "17.166-23.809 Mbps",
+      "container": "MP4",
+      "source": "read-only card header review",
+      "recording_configuration": "vt-efk061-platepix",
+      "settings_note": "Firmware VT-EFK061 and PlatePix, owner-reported; HDR unspecified. 8 Normal-folder B clips, 6.7-15.0 seconds."
+    },
+    {
+      "channel": "front",
+      "mode": "parking / motion detection",
+      "codec": "H.264",
+      "resolution": "3840x2160",
+      "fps": "30",
+      "bitrate": "20.038-20.870 Mbps",
+      "container": "MP4",
+      "source": "read-only card header review",
+      "recording_configuration": "vt-efk061-platepix-motion",
+      "settings_note": "Firmware VT-EFK061 and PlatePix, owner-reported; HDR unspecified. 316 Parking-folder P clips, 10.7-36.0 seconds, with audio."
+    },
+    {
+      "channel": "front",
+      "mode": "parking / collision detection",
+      "codec": "H.264",
+      "resolution": "3840x2160",
+      "fps": "30",
+      "bitrate": "20.505-20.974 Mbps",
+      "container": "MP4",
+      "source": "read-only card header review",
+      "recording_configuration": "vt-efk061-platepix-collision",
+      "settings_note": "Firmware VT-EFK061 and PlatePix, owner-reported; HDR unspecified. 6 Parking-folder E clips, 30.0 seconds, with audio."
+    },
+    {
+      "channel": "front",
+      "mode": "parking / always on video with impact",
+      "codec": "H.264",
+      "resolution": "3840x2160",
+      "fps": "30",
+      "bitrate": "20.465-20.532 Mbps",
+      "container": "MP4",
+      "source": "read-only card header review",
+      "recording_configuration": "aov-1s-impact",
+      "settings_note": "Two owner-labeled E clips at 1 second per frame; firmware and quality not recorded. Playback 30.0 and 25.8 seconds covers 900 and 171 seconds of recording. No audio track."
     }
   ],
   "technical_facts": [
@@ -336,6 +430,10 @@
     {
       "label": "Hardware status",
       "value": "Unknown; separate from third-party prototype measurements"
+    },
+    {
+      "label": "Telling parking modes apart",
+      "value": "AOV and Collision Detection both save E_A files, so compare recorded time (modified date minus filename start) with playback time. AOV records much longer than it plays: a 30-second clip at 1 second per frame covers 15 minutes. Motion (P_A) and Collision (E_A) clips play about 4-5 seconds longer than the recorded time because they start before the filename time."
     }
   ]
 }

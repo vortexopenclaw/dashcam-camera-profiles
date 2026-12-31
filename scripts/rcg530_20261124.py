@@ -60,6 +60,8 @@ TOUCHED = {'parking/measurements.json', 'parking/sources.json', 'parking/metadat
 # Later exact allowlists chained through restore_loaded below.
 from neoline_x_cop_9300s import TOUCHED as _NEOLINE_TOUCHED  # noqa: E402
 TOUCHED |= _NEOLINE_TOUCHED
+from e1_pro_s_parking_modes import TOUCHED as _E1_TOUCHED  # noqa: E402
+TOUCHED |= _E1_TOUCHED
 
 
 def is_new_row(row_id):
@@ -114,6 +116,8 @@ def restore_metadata(value):
 
 def restore_loaded(path, value):
     import neoline_x_cop_9300s  # exact later Neoline card-scan allowlist
+    import e1_pro_s_parking_modes  # exact later E1 Pro S allowlist
+    value = e1_pro_s_parking_modes.restore_loaded(path, value)
     value = neoline_x_cop_9300s.restore_loaded(path, value)
     if path == 'parking/measurements.json':
         return restore_rows(value)

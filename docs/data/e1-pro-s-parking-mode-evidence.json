@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.0",
+  "model_id": "vantrue-e1-pro-s",
+  "scope": "One Vortex Radar card (470 videos) plus two owner-labeled Always On Video clips. Read-only header and file-date review; no original filenames or recording times are published.",
+  "settings": {
+    "firmware": "VT-EFK061 for the card, owner-reported. Not recorded for the two Always On Video clips.",
+    "quality": "PlatePix for the card, owner-reported. Not recorded for the two Always On Video clips.",
+    "hdr": null
+  },
+  "format": {
+    "codec": "H.264",
+    "resolution": "3840x2160",
+    "playback_fps": 30,
+    "container": "MP4",
+    "applies_to": "All 472 videos"
+  },
+  "recognition": {
+    "why": "Always On Video (AOV) and Collision Detection both save E_A files in Parking, and all clips play at 30 fps. The filename letter, resolution, playback rate and bitrate do not identify the parking mode.",
+    "method": "Recorded time is the file modified date minus the filename start time, both in camera time. Compare it with playback time.",
+    "rules": [
+      {
+        "mode": "Always On Video",
+        "filename_tokens": [
+          "E",
+          "T"
+        ],
+        "test": "recorded time is at least 30 seconds longer than playback, and at most 60 times playback plus 10 seconds",
+        "basis": "Two clips at 1 second per frame. The T token and the 60x limit (2 seconds per frame) are not measured."
+      },
+      {
+        "mode": "Motion Detection",
+        "filename_tokens": [
+          "P"
+        ],
+        "test": "recorded time is 2 to 8 seconds shorter than playback",
+        "basis": "316 clips"
+      },
+      {
+        "mode": "Impact or Collision Detection",
+        "filename_tokens": [
+          "E"
+        ],
+        "test": "recorded time is 2 to 8 seconds shorter than playback",
+        "basis": "6 Collision Detection clips and 7 event-marked clips saved during Motion Detection"
+      }
+    ],
+    "limits": [
+      "Needs the original file modified date. Copies that changed the date cannot be classified this way.",
+      "Low Bitrate and Low Frame Rate parking modes have not been sampled.",
+      "Both AOV clips have no audio track, but two clips do not establish that AOV never records audio.",
+      "An AOV clip with an impact is one file: time-lapse first, then normal speed.",
+      "One owner unit; other firmware may differ."
+    ]
+  },
+  "cohorts": [
+    {
+      "cohort": "driving",
+      "folder": "Normal",
+      "filename_token": "N",
+      "owner_mode": null,
+      "note": "Playback 30 seconds or longer.",
+      "clip_count": 112,
+      "playback_seconds": [
+        30.5,
+        60.0
+      ],
+      "video_bitrate_mbps": [
+        31.944,
+        35.744
+      ],
+      "recorded_minus_playback_seconds": [
+        0.1,
+        1.7
+      ],
+      "audio_track": [
+        true
+      ],
+      "lowest_and_highest_bitrate_samples": [
+        {
+          "file_size_bytes": 243269632,
+          "duration_seconds": 60.0,
+          "video_bitrate_kbps": 31944.286
+        },
+        {
+          "file_size_bytes": 272629760,
+          "duration_seconds": 60.0,
+          "video_bitrate_kbps": 35743.788
+        }
+      ]
+    },
+    {
+      "cohort": "driving-short",
+      "folder": "Normal",
+      "filename_token": "N",
+      "owner_mode": null,
+      "note": "Playback under 30 seconds; not used for the driving bitrate.",
+      "clip_count": 18,
+      "playback_seconds": [
+        1.5,
+        26.0
+      ],
+      "video_bitrate_mbps": [
+        31.945,
+        33.354
+      ],
+      "recorded_minus_playback_seconds": [
+        0.3,
+        1.2
+      ],
+      "audio_track": [
+        true
+      ],
+      "lowest_and_highest_bitrate_samples": [
+        {
+          "file_size_bytes": 8454144,
+          "duration_seconds": 1.467,
+          "video_bitrate_kbps": 31945.445
+        },
+        {
+          "file_size_bytes": 16842752,
+          "duration_seconds": 3.067,
+          "video_bitrate_kbps": 33354.172
+        }
+      ]
+    },
+    {
+      "cohort": "startup",
+      "folder": "Normal",
+      "filename_token": "B",
+      "owner_mode": null,
+      "note": "Startup clips (TurboBoot).",
+      "clip_count": 8,
+      "playback_seconds": [
+        6.7,
+        15.0
+      ],
+      "video_bitrate_mbps": [
+        17.166,
+        23.809
+      ],
+      "recorded_minus_playback_seconds": [
+        -5.0,
+        -4.8
+      ],
+      "audio_track": [
+        true
+      ],
+      "lowest_and_highest_bitrate_samples": [
+        {
+          "file_size_bytes": 33554432,
+          "duration_seconds": 15.033,
+          "video_bitrate_kbps": 17166.433
+        },
+        {
+          "file_size_bytes": 21102592,
+          "duration_seconds": 6.733,
+          "video_bitrate_kbps": 23808.548
+        }
+      ]
+    },
+    {
+      "cohort": "driving-event",
+      "folder": "Event",
+      "filename_token": "E",
+      "owner_mode": null,
+      "note": "Event-folder clips; trigger not confirmed.",
+      "clip_count": 2,
+      "playback_seconds": [
+        30.0,
+        60.0
+      ],
+      "video_bitrate_mbps": [
+        31.948,
+        31.949
+      ],
+      "recorded_minus_playback_seconds": [
+        0.2,
+        0.3
+      ],
+      "audio_track": [
+        true
+      ],
+      "lowest_and_highest_bitrate_samples": [
+        {
+          "file_size_bytes": 243269632,
+          "duration_seconds": 60.0,
+          "video_bitrate_kbps": 31948.29
+        },
+        {
+          "file_size_bytes": 121634816,
+          "duration_seconds": 30.0,
+          "video_bitrate_kbps": 31949.346
+        }
+      ]
+    },
+    {
+      "cohort": "event-m",
+      "folder": "Event",
+      "filename_token": "M",
+      "owner_mode": null,
+      "note": "One clip. Manual recording is assumed from other Vantrue models.",
+      "clip_count": 1,
+      "playback_seconds": [
+        60.0,
+        60.0
+      ],
+      "video_bitrate_mbps": [
+        31.945,
+        31.945
+      ],
+      "recorded_minus_playback_seconds": [
+        0.2,
+        0.2
+      ],
+      "audio_track": [
+        true
+      ],
+      "lowest_and_highest_bitrate_samples": [
+        {
+          "file_size_bytes": 243269632,
+          "duration_seconds": 60.0,
+          "video_bitrate_kbps": 31944.54
+        }
+      ]
+    },
+    {
+      "cohort": "motion-parking",
+      "folder": "Parking",
+      "filename_token": "P",
+      "owner_mode": "Motion Detection",
+      "clip_count": 316,
+      "playback_seconds": [
+        10.7,
+        36.0
+      ],
+      "video_bitrate_mbps": [
+        20.038,
+        20.87
+      ],
+      "recorded_minus_playback_seconds": [
+        -5.3,
+        -3.7
+      ],
+      "audio_track": [
+        true
+      ],
+      "lowest_and_highest_bitrate_samples": [
+        {
+          "file_size_bytes": 92274688,
+          "duration_seconds": 36.0,
+          "video_bitrate_kbps": 20037.742
+        },
+        {
+          "file_size_bytes": 96468992,
+          "duration_seconds": 36.0,
+          "video_bitrate_kbps": 20870.348
+        }
+      ],
+      "note": null
+    },
+    {
+      "cohort": "motion-parking-event",
+      "folder": "Parking",
+      "filename_token": "E",
+      "owner_mode": "Motion Detection",
+      "note": "Event-marked clips saved while Motion Detection was selected.",
+      "clip_count": 7,
+      "playback_seconds": [
+        12.7,
+        36.0
+      ],
+      "video_bitrate_mbps": [
+        20.409,
+        20.636
+      ],
+      "recorded_minus_playback_seconds": [
+        -5.2,
+        -3.8
+      ],
+      "audio_track": [
+        true
+      ],
+      "lowest_and_highest_bitrate_samples": [
+        {
+          "file_size_bytes": 96468992,
+          "duration_seconds": 36.0,
+          "video_bitrate_kbps": 20408.87
+        },
+        {
+          "file_size_bytes": 33554432,
+          "duration_seconds": 12.7,
+          "video_bitrate_kbps": 20636.032
+        }
+      ]
+    },
+    {
+      "cohort": "collision-parking",
+      "folder": "Parking",
+      "filename_token": "E",
+      "owner_mode": "Collision Detection",
+      "clip_count": 6,
+      "playback_seconds": [
+        30.0,
+        30.0
+      ],
+      "video_bitrate_mbps": [
+        20.505,
+        20.974
+      ],
+      "recorded_minus_playback_seconds": [
+        -5.0,
+        -4.9
+      ],
+      "audio_track": [
+        true
+      ],
+      "lowest_and_highest_bitrate_samples": [
+        {
+          "file_size_bytes": 79691776,
+          "duration_seconds": 30.033,
+          "video_bitrate_kbps": 20505.336
+        },
+        {
+          "file_size_bytes": 79691776,
+          "duration_seconds": 30.033,
+          "video_bitrate_kbps": 20974.134
+        }
+      ],
+      "note": null
+    },
+    {
+      "cohort": "aov-1s",
+      "folder": "Parking",
+      "filename_token": "E",
+      "owner_mode": "Always On Video, 1 second per frame, with an impact in each clip",
+      "clip_count": 2,
+      "playback_seconds": [
+        25.8,
+        30.0
+      ],
+      "video_bitrate_mbps": [
+        20.465,
+        20.532
+      ],
+      "recorded_minus_playback_seconds": [
+        145.2,
+        870.5
+      ],
+      "audio_track": [
+        false
+      ],
+      "lowest_and_highest_bitrate_samples": [
+        {
+          "file_size_bytes": 79691776,
+          "duration_seconds": 30.0,
+          "video_bitrate_kbps": 20465.312
+        },
+        {
+          "file_size_bytes": 67108864,
+          "duration_seconds": 25.8,
+          "video_bitrate_kbps": 20531.649
+        }
+      ],
+      "clips": [
+        {
+          "playback_seconds": 30.0,
+          "frame_count": 900,
+          "recorded_seconds": 900.5
+        },
+        {
+          "playback_seconds": 25.8,
+          "frame_count": 774,
+          "recorded_seconds": 171.0
+        }
+      ],
+      "note": null
+    }
+  ]
+}
