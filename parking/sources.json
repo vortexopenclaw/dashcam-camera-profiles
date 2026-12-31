@@ -1265,7 +1265,7 @@
     "images": [],
     "status": "extracted",
     "private": true,
-    "measurement_count": 4,
-    "notes": "Readings supplied by Vortex Radar and retained in the linked evidence. Watts derived. Motion Detection and Time Lapse pending."
+    "measurement_count": 8,
+    "notes": "Readings supplied by Vortex Radar and retained in the linked evidence. Watts derived."
   }
 ]

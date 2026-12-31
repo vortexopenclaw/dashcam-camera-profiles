@@ -34,7 +34,7 @@ for path in sorted(u.TOUCHED):
 assert u.restore_readme((R/'parking/README.md').read_bytes()) == old('parking/README.md')
 dossier = load(u.DOSSIER)
 assert dossier['measurements'] == [r for r in rows if r['id'].startswith(u.SID)]
-assert dossier['pending'] == ['Motion Detection', 'Time Lapse']
+assert dossier['pending'] == []
 new_csv = list(csv.DictReader((R/'docs/data/parking-measurements.csv').open()))
 assert u.restore_rows(new_csv) == list(csv.DictReader(old('docs/data/parking-measurements.csv').decode().splitlines()))
 for target in (u.SID + '-radar-idle', 'rcg530-666875-1', 'vortex-sheet-row-11'):
@@ -45,4 +45,4 @@ for target in (u.SID + '-radar-idle', 'rcg530-666875-1', 'vortex-sheet-row-11'):
     except AssertionError:
         continue
     raise AssertionError(f'mutation accepted: {target}')
-print('U3000 Pro owner power verified: 4 source-exact rows, unknowns left unknown, all prior data exact')
+print('U3000 Pro owner power verified: 8 source-exact rows, unknowns left unknown, all prior data exact')
