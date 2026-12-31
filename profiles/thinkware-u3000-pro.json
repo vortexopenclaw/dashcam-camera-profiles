@@ -157,7 +157,7 @@
     },
     {
       "label": "Vortex Radar parking power, firmware 1.00.06",
-      "value": "At 12.6 V with the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording; Radar 13 mA idle / 296 mA recording. Installed cameras and LTE module status not stated. Motion Detection and Time Lapse not measured yet."
+      "value": "At 12.6 V with the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording; Radar 13 mA idle / 296 mA recording. 2CH front and rear, no cabin camera or LTE module. Motion Detection and Time Lapse not measured yet."
     }
   ],
   "video_samples": [

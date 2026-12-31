@@ -18,9 +18,9 @@ VALUES = {  # id suffix: (mA, W at 12.6 V, category, state, mode)
 }
 METADATA_UPDATED = ('2026-11-24', '2026-12-31')
 FACT = {'label': 'Vortex Radar parking power, firmware 1.00.06',
-        'value': 'At 12.6 V with the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording; Radar 13 mA idle / 296 mA recording. Installed cameras and LTE module status not stated. Motion Detection and Time Lapse not measured yet.'}
+        'value': 'At 12.6 V with the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording; Radar 13 mA idle / 296 mA recording. 2CH front and rear, no cabin camera or LTE module. Motion Detection and Time Lapse not measured yet.'}
 SOURCE = {'kind': 'research', 'label': 'Vortex Radar U3000 Pro parking power readings', 'url': URL}
-README_ADDITION = "The [owner Thinkware U3000 Pro power evidence](../docs/data/thinkware-u3000-pro-power-evidence.json) retains four bench current readings on firmware 1.00.06 at 12.6 V through the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording and Radar 13 mA idle / 296 mA recording. Watts are derived from the stated voltage and current. Installed cameras and LTE module status were not stated and stay unknown. Motion Detection and Time Lapse are pending, not zero. rcg530's separate U3000 Pro readings are unchanged.\n\n"
+README_ADDITION = "The [owner Thinkware U3000 Pro power evidence](../docs/data/thinkware-u3000-pro-power-evidence.json) retains four bench current readings on firmware 1.00.06 at 12.6 V through the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording and Radar 13 mA idle / 296 mA recording. Watts are derived from the stated voltage and current. The setup is 2CH front and rear, with no cabin camera or LTE module connected. Motion Detection and Time Lapse are pending, not zero. rcg530's separate U3000 Pro readings are unchanged.\n\n"
 TOUCHED = {'parking/measurements.json', 'parking/sources.json', 'parking/metadata.json',
            f'profiles/{CAMERA}.json', 'docs/data/cameras.json', 'docs/data/parking-measurements.json'}
 

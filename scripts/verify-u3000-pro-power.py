@@ -21,8 +21,9 @@ def verify(rows):
         assert (r['current_ma'], r['power_w'], r['category'], r['state'], r['mode_name']) == (ma, watts, category, state, mode), key
         assert Decimal(str(watts)) == Decimal('12.6') * ma / 1000 and r['power_is_derived'] and r['voltage_v'] == 12.6
         assert (r['brand'], r['model'], r['firmware'], r['tester']) == ('Thinkware', 'U3000 Pro', '1.00.06', 'Vortex Radar')
-        # Never stated by the owner, so never filled in.
-        assert all(r[k] is None for k in ('installed_channels', 'active_channels', 'connectivity', 'wake_seconds', 'reported_startup_seconds', 'prebuffer_s'))
+        # Setup confirmed by the owner; views active in each parking state were not.
+        assert r['installed_channels'] == 2 and r['connectivity'] == 'No LTE module'
+        assert all(r[k] is None for k in ('active_channels', 'wake_seconds', 'reported_startup_seconds', 'prebuffer_s'))
     assert u.restore_rows(rows) == json.loads(old('parking/measurements.json'))
 
 
