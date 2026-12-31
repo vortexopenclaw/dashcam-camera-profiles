@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import subprocess
 from filename_pattern_history import corrected_baseline
+from chart_plain_watts import restore_chart_bytes
 import threading
 from urllib.parse import urlencode
 from z100_post_update import BASELINE, SID, DOSSIER, URL, QUOTE, FACT, SOURCE, prior_power_profile, without_post_update
@@ -85,7 +86,7 @@ def verify():
         restored['profile_count'] -= 1
     assert restored == old('docs/data/cameras.json'), 'Other models and index metadata exact'
     for path in ['docs/data/ddpai-z100-master-power-evidence.json','docs/data/ddpai-z100-master-4ch-power-evidence.json','docs/data/ddpai-z100-master-evidence.json','docs/data/ddpai-z100-master-3ch-evidence.json','docs/z100-master-measurements.md','docs/z100-master-3ch-measurements.md','docs/assets/parking-charts.js','docs/assets/parking.js']:
-        assert (R/path).read_bytes() == old_bytes(path), path
+        assert restore_chart_bytes(path, (R/path).read_bytes()) == old_bytes(path), path
     exported = load('docs/data/parking-measurements.json')
     assert {r['id']:r for r in exported['measurements']} == {r['id']:r for r in rows}
     prior_export = old('docs/data/parking-measurements.json')

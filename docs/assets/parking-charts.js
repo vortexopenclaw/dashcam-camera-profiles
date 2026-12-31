@@ -169,8 +169,9 @@
   }
   const number = (n, metric) => metric === 'delay' ? (Number.isInteger(n * 100) ? n.toFixed(2) : String(n)) : String(n);
   function valueLabel(row, value, metric) {
-    const text = value.range ? `${number(value.min, metric)}–${number(value.max, metric)}` : number(value.max, metric);
-    return `${metric === 'watts' && row.power_is_derived ? '≈ ' : ''}${text} ${metrics[metric].unit}`;
+    const show = n => metric === 'watts' && row.power_is_derived ? String(Number(n.toFixed(2))) : number(n, metric);
+    const text = value.range ? `${show(value.min)}–${show(value.max)}` : show(value.max);
+    return `${text} ${metrics[metric].unit}`;
   }
   const tester = row => /^(?:Robert|rcg530|Retro\s*CarGuy530)$/i.test(row.tester || '') ? 'Retro CarGuy530 (rcg530)' : (row.tester || '');
   // Only explicit settings are shown. IR off never means the camera is off.
@@ -385,7 +386,6 @@
     content.append(make('line', { x1: 36, x2: width - 36, y1: y - 8, y2: y - 8, stroke: '#dae2eb' }));
     const notes = [
       plotted.some(item=>item.row.manual_reported) ? `Manual reference: ${referenceClaim}.` : '',
-      state.metric === 'watts' && plotted.some(item=>item.row.power_is_derived) ? '≈ marks calculated power.' : '',
       hasRanges ? 'Bars extend from zero to the upper endpoint. Lighter bands and endcaps mark min–max ranges, not averages. Firmware and setups remain separate.' : '',
 
       state.details ? 'Sources and configurations' : ''

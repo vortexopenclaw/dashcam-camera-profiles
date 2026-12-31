@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import subprocess
 from filename_pattern_history import corrected_baseline
+from chart_plain_watts import restore_chart_bytes
 import threading
 from urllib.parse import urlencode
 
@@ -98,7 +99,7 @@ node = """const assert=require('assert');const C=require('./docs/assets/parking-
 subprocess.run(['node','-e',node,SID],cwd=R,check=True)
 # Historical manual claim parser and implementation remain exactly unchanged.
 for path in ['docs/assets/parking-charts.js','docs/assets/parking.js']:
-    assert (R/path).read_bytes() == subprocess.check_output(['git','show',f'{BASELINE}:{path}'],cwd=R)
+    assert restore_chart_bytes(path, (R/path).read_bytes()) == subprocess.check_output(['git','show',f'{BASELINE}:{path}'],cwd=R)
 print('Z100 power verified: 4 exact currents and derived watts; 3 parking rows; all 615 prior rows, other cameras and video evidence unchanged')
 if a.browser or a.url:
     from playwright.sync_api import sync_playwright
