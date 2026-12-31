@@ -24,6 +24,8 @@ The [later post-update owner 4CH collision evidence](../docs/data/ddpai-z100-mas
 
 The [owner Thinkware U3000 Pro power evidence](../docs/data/thinkware-u3000-pro-power-evidence.json) retains eight bench current readings on firmware 1.00.06 at 12.6 V through the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording and Radar 13 mA idle / 296 mA recording, Motion & Impact Detection 274 mA idle / 275 mA recording, and Time Lapse 249 mA both idle and after impact. Watts are derived from the stated voltage and current. The setup is 2CH front and rear, with no cabin camera or LTE module connected. rcg530's separate U3000 Pro readings are unchanged.
 
+[Safe Drive Solutions (@SafeDriveSolutions)](https://safedrivesolutions.com/blogs/resources/thinkware-u3000-pro-vs-vueroid-s1-4k-comparison) is credited for 13 current readings from four of its articles. The Thinkware U3000 Pro and Vueroid S1-4K comparison states 2CH front and rear at about 12.5 V, so watts for those seven rows are derived. The other six rows state no voltage or channel count, so watts stay blank. Firmware isn't stated for any of them.
+
 ## Functional categories
 
 Brand names remain visible alongside these cross-brand categories:

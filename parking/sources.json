@@ -1267,5 +1267,55 @@
     "private": true,
     "measurement_count": 8,
     "notes": "Readings supplied by Vortex Radar and retained in the linked evidence. Watts derived."
+  },
+  {
+    "id": "web-safedrivesolutions-comparison",
+    "post_id": null,
+    "title": "Safe Drive Solutions: Thinkware U3000 Pro vs Vueroid S1 4K",
+    "url": "https://safedrivesolutions.com/blogs/resources/thinkware-u3000-pro-vs-vueroid-s1-4k-comparison",
+    "tester": "Safe Drive Solutions (@SafeDriveSolutions)",
+    "date": null,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0640/7998/6735/files/blog-thinkware-u3000-pro-vs-vueroid-s1-4k-com-8.webp?v=1797179866"
+    ],
+    "status": "extracted",
+    "notes": "Published current readings, credited to Safe Drive Solutions (@SafeDriveSolutions).",
+    "measurement_count": 7
+  },
+  {
+    "id": "web-safedrivesolutions-guide-2025",
+    "post_id": null,
+    "title": "Safe Drive Solutions: Best 4K Dash Cams 2025 Guide",
+    "url": "https://safedrivesolutions.com/blogs/resources/best-4k-dash-cams-2025-guide",
+    "tester": "Safe Drive Solutions (@SafeDriveSolutions)",
+    "date": null,
+    "images": [],
+    "status": "extracted",
+    "notes": "Published current readings, credited to Safe Drive Solutions (@SafeDriveSolutions).",
+    "measurement_count": 1
+  },
+  {
+    "id": "web-safedrivesolutions-collision",
+    "post_id": null,
+    "title": "Safe Drive Solutions: Collision Detection Parking Mode Dash Cameras",
+    "url": "https://safedrivesolutions.com/blogs/resources/collision-detection-parking-mode-dash-cameras",
+    "tester": "Safe Drive Solutions (@SafeDriveSolutions)",
+    "date": null,
+    "images": [],
+    "status": "extracted",
+    "notes": "Published current readings, credited to Safe Drive Solutions (@SafeDriveSolutions).",
+    "measurement_count": 4
+  },
+  {
+    "id": "web-safedrivesolutions-low-power",
+    "post_id": null,
+    "title": "Safe Drive Solutions: Extend Car Battery Life with Low Power Dash Cameras",
+    "url": "https://safedrivesolutions.com/blogs/resources/extend-car-battery-life-with-low-power-dash-cameras",
+    "tester": "Safe Drive Solutions (@SafeDriveSolutions)",
+    "date": null,
+    "images": [],
+    "status": "extracted",
+    "notes": "Published current readings, credited to Safe Drive Solutions (@SafeDriveSolutions).",
+    "measurement_count": 1
   }
 ]

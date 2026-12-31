@@ -4,6 +4,7 @@ Eight appended rows, one source entry, one profile fact/source, one README parag
 update date. Historical preservation guards strip exactly these; everything else stays byte-exact.
 """
 from copy import deepcopy
+import safe_drive_power  # exact later Safe Drive Solutions allowlist
 
 BASELINE = '0b4c15d'
 CAMERA = 'thinkware-u3000-pro'
@@ -30,6 +31,7 @@ TOUCHED = {'parking/measurements.json', 'parking/sources.json', 'parking/metadat
 
 
 def restore_rows(values, source_index=False):
+    values = safe_drive_power.restore_rows(values, source_index)
     if source_index:
         return [v for v in deepcopy(values) if v['id'] != SID]
     return [v for v in deepcopy(values) if v['id'] not in {f'{SID}-{k}' for k in VALUES}]
@@ -51,12 +53,14 @@ def restore_metadata(value):
 
 
 def restore_readme(data):
+    data = safe_drive_power.restore_readme(data)
     addition = README_ADDITION.encode()
     assert data.count(addition) == 1
     return data.replace(addition, b'', 1)
 
 
 def restore_loaded(path, value):
+    value = safe_drive_power.restore_loaded(path, value)
     if path == 'parking/measurements.json':
         return restore_rows(value)
     if path == 'parking/sources.json':
