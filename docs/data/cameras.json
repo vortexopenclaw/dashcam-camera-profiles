@@ -14154,6 +14154,11 @@
           "kind": "manual",
           "label": "Official English user manual (PDF)",
           "url": "https://viofotech.com/download/manual/A329S/A329SEnglishManual.pdf"
+        },
+        {
+          "kind": "research",
+          "label": "Safe Drive Solutions (@SafeDriveSolutions) A329S review",
+          "url": "https://safedrivesolutions.com/blogs/resources/viofo-a329s-a329t-review-hybrid-parking-impact-telephoto"
         }
       ],
       "technical_facts": [
@@ -14320,6 +14325,10 @@
         {
           "label": "grouping \u203a expected_sets \u203a parking",
           "value": "PR"
+        },
+        {
+          "label": "Safe Drive Solutions driving power",
+          "value": "Reported by Safe Drive Solutions (@SafeDriveSolutions), approximate: 1CH 270 mA / 3.375 W, 2CH 400 mA / 5 W, 3CH 630 mA / 7.875 W."
         }
       ],
       "video_samples": [

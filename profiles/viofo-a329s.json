@@ -154,172 +154,181 @@
       "kind": "manual",
       "label": "Official English user manual (PDF)",
       "url": "https://viofotech.com/download/manual/A329S/A329SEnglishManual.pdf"
+    },
+    {
+      "kind": "research",
+      "label": "Safe Drive Solutions (@SafeDriveSolutions) A329S review",
+      "url": "https://safedrivesolutions.com/blogs/resources/viofo-a329s-a329t-review-hybrid-parking-impact-telephoto"
     }
   ],
   "technical_facts": [
     {
-      "label": "resolutions \u203a F",
+      "label": "resolutions › F",
       "value": "3840x2160"
     },
     {
-      "label": "resolutions \u203a I",
+      "label": "resolutions › I",
       "value": "2560x1440"
     },
     {
-      "label": "resolutions \u203a R",
+      "label": "resolutions › R",
       "value": "2560x1440"
     },
     {
-      "label": "multiplexed_video \u203a support",
+      "label": "multiplexed_video › support",
       "value": "supported"
     },
     {
-      "label": "multiplexed_video \u203a validation",
+      "label": "multiplexed_video › validation",
       "value": "official_reference"
     },
     {
-      "label": "multiplexed_video \u203a default_behavior",
+      "label": "multiplexed_video › default_behavior",
       "value": "separate_files"
     },
     {
-      "label": "multiplexed_video \u203a filename_validation",
+      "label": "multiplexed_video › filename_validation",
       "value": "pending_real_card_sample"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 1 \u203a id",
+      "label": "multiplexed_video › layouts › Sample 1 › id",
       "value": "two_channel_front_rear_side_by_side"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 1 \u203a roles",
+      "label": "multiplexed_video › layouts › Sample 1 › roles",
       "value": "front"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 1 \u203a roles",
+      "label": "multiplexed_video › layouts › Sample 1 › roles",
       "value": "rear"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 1 \u203a applies_to_variants",
+      "label": "multiplexed_video › layouts › Sample 1 › applies_to_variants",
       "value": "2CH"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 1 \u203a applies_to_variants",
+      "label": "multiplexed_video › layouts › Sample 1 › applies_to_variants",
       "value": "3CH"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 1 \u203a output_resolution",
+      "label": "multiplexed_video › layouts › Sample 1 › output_resolution",
       "value": "7680x2160"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 1 \u203a validation",
+      "label": "multiplexed_video › layouts › Sample 1 › validation",
       "value": "review_walkthrough"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 2 \u203a id",
+      "label": "multiplexed_video › layouts › Sample 2 › id",
       "value": "two_channel_front_interior_side_by_side"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 2 \u203a roles",
+      "label": "multiplexed_video › layouts › Sample 2 › roles",
       "value": "front"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 2 \u203a roles",
+      "label": "multiplexed_video › layouts › Sample 2 › roles",
       "value": "interior"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 2 \u203a applies_to_variants",
+      "label": "multiplexed_video › layouts › Sample 2 › applies_to_variants",
       "value": "2CH IR"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 2 \u203a applies_to_variants",
+      "label": "multiplexed_video › layouts › Sample 2 › applies_to_variants",
       "value": "3CH"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 2 \u203a output_resolution",
+      "label": "multiplexed_video › layouts › Sample 2 › output_resolution",
       "value": "7680x2160"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 2 \u203a validation",
+      "label": "multiplexed_video › layouts › Sample 2 › validation",
       "value": "review_walkthrough"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 3 \u203a id",
+      "label": "multiplexed_video › layouts › Sample 3 › id",
       "value": "three_channel_front_interior_rear_stacked"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 3 \u203a roles",
+      "label": "multiplexed_video › layouts › Sample 3 › roles",
       "value": "front"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 3 \u203a roles",
+      "label": "multiplexed_video › layouts › Sample 3 › roles",
       "value": "interior"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 3 \u203a roles",
+      "label": "multiplexed_video › layouts › Sample 3 › roles",
       "value": "rear"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 3 \u203a applies_to_variants",
+      "label": "multiplexed_video › layouts › Sample 3 › applies_to_variants",
       "value": "3CH"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 3 \u203a output_resolution",
+      "label": "multiplexed_video › layouts › Sample 3 › output_resolution",
       "value": "3840x3240"
     },
     {
-      "label": "multiplexed_video \u203a layouts \u203a Sample 3 \u203a validation",
+      "label": "multiplexed_video › layouts › Sample 3 › validation",
       "value": "review_walkthrough"
     },
     {
-      "label": "multiplexed_video \u203a path_candidates",
+      "label": "multiplexed_video › path_candidates",
       "value": "DCIM/Movie"
     },
     {
-      "label": "multiplexed_video \u203a path_candidates",
+      "label": "multiplexed_video › path_candidates",
       "value": "DCIM/Movie/Parking"
     },
     {
-      "label": "multiplexed_video \u203a path_candidates",
+      "label": "multiplexed_video › path_candidates",
       "value": "DCIM/Movie/RO"
     },
     {
-      "label": "multiplexed_video \u203a excluded_export_paths",
+      "label": "multiplexed_video › excluded_export_paths",
       "value": "DCIM/Movie/.dashcamexport/**"
     },
     {
-      "label": "grouping \u203a keys",
+      "label": "grouping › keys",
       "value": "year"
     },
     {
-      "label": "grouping \u203a keys",
+      "label": "grouping › keys",
       "value": "month_day"
     },
     {
-      "label": "grouping \u203a keys",
+      "label": "grouping › keys",
       "value": "time"
     },
     {
-      "label": "grouping \u203a expected_sets \u203a normal",
+      "label": "grouping › expected_sets › normal",
       "value": "F"
     },
     {
-      "label": "grouping \u203a expected_sets \u203a normal",
+      "label": "grouping › expected_sets › normal",
       "value": "I"
     },
     {
-      "label": "grouping \u203a expected_sets \u203a normal",
+      "label": "grouping › expected_sets › normal",
       "value": "R"
     },
     {
-      "label": "grouping \u203a expected_sets \u203a parking",
+      "label": "grouping › expected_sets › parking",
       "value": "PF"
     },
     {
-      "label": "grouping \u203a expected_sets \u203a parking",
+      "label": "grouping › expected_sets › parking",
       "value": "PI"
     },
     {
-      "label": "grouping \u203a expected_sets \u203a parking",
+      "label": "grouping › expected_sets › parking",
       "value": "PR"
+    },
+    {
+      "label": "Safe Drive Solutions driving power",
+      "value": "Reported by Safe Drive Solutions (@SafeDriveSolutions), approximate: 1CH 270 mA / 3.375 W, 2CH 400 mA / 5 W, 3CH 630 mA / 7.875 W."
     }
   ],
   "video_samples": [

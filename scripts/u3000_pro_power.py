@@ -28,6 +28,7 @@ SOURCE = {'kind': 'research', 'label': 'Vortex Radar U3000 Pro parking power rea
 README_ADDITION = "The [owner Thinkware U3000 Pro power evidence](../docs/data/thinkware-u3000-pro-power-evidence.json) retains eight bench current readings on firmware 1.00.06 at 12.6 V through the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording and Radar 13 mA idle / 296 mA recording, Motion & Impact Detection 274 mA idle / 275 mA recording, and Time Lapse 249 mA both idle and after impact. Watts are derived from the stated voltage and current. The setup is 2CH front and rear, with no cabin camera or LTE module connected. rcg530's separate U3000 Pro readings are unchanged.\n\n"
 TOUCHED = {'parking/measurements.json', 'parking/sources.json', 'parking/metadata.json',
            f'profiles/{CAMERA}.json', 'docs/data/cameras.json', 'docs/data/parking-measurements.json'}
+TOUCHED |= safe_drive_power.TOUCHED
 
 
 def restore_rows(values, source_index=False):

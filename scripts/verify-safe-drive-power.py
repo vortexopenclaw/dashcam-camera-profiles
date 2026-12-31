@@ -21,17 +21,20 @@ def verify(rows):
         assert (r['brand'], r['model'], r['mode_name'], r['category'], r['state'], r['current_ma']) == x[2:8], r['id']
         assert r['tester'] == s.TESTER and '@SafeDriveSolutions' in r['tester'] and r['source_url'] == s.BLOG + s.ARTICLES[x[0]][0]
         assert r['firmware'] is None and r['source_is_private'] is False
-        if x[0] == 'comparison':
-            assert (r['voltage_v'], r['installed_channels'], r['active_channels'], r['power_is_derived']) == (12.5, 2, None, True)
-            assert Decimal(str(r['power_w'])) == Decimal('12.5') * x[7] / 1000
-        else:
-            assert r['voltage_v'] is r['power_w'] is r['installed_channels'] is None and not r['power_is_derived']
+        key = r['id'].removeprefix(s.PREFIX)
+        volts, reported = s.VOLTS.get(x[0]), s.REPORTED_WATTS.get(key)
+        assert r['voltage_v'] == volts and r['active_channels'] is None
+        assert r['installed_channels'] == (2 if x[0] == 'comparison' else s.CHANNELS.get(key[-3:]))
+        assert r['power_is_derived'] is bool(volts)
+        assert (Decimal(str(r['power_w'])) == Decimal(str(volts)) * x[7] / 1000) if volts else r['power_w'] == reported
+        assert r['review_status'] == ('needs-review' if key in s.NEEDS_REVIEW else 'verified')
+        assert r['test_status'] == ('prototype' if x[0] == 'a329s-wake' else 'unknown')
     assert s.restore_rows(rows) == json.loads(old('parking/measurements.json'))
 
 
 rows = load('parking/measurements.json')
 verify(rows)
-for path in ('parking/sources.json', 'docs/data/parking-measurements.json'):
+for path in ('parking/sources.json', 'docs/data/parking-measurements.json', *sorted(s.TOUCHED)):
     assert s.restore_loaded(path, load(path)) == json.loads(old(path)), path
 assert s.restore_readme((R/'parking/README.md').read_bytes()) == old('parking/README.md')
 new_csv = list(csv.DictReader((R/'docs/data/parking-measurements.csv').open()))
@@ -44,4 +47,4 @@ for target, key, value in ((s.row_id(s.ROWS[0]), 'tester', 'Vortex Radar'), (s.r
     except AssertionError:
         continue
     raise AssertionError(f'mutation accepted: {target}')
-print('Safe Drive Solutions verified: 13 credited rows source-exact, unknowns left blank, all prior data exact')
+print('Safe Drive Solutions verified: 26 credited rows source-exact, unknowns left blank, all prior data exact')

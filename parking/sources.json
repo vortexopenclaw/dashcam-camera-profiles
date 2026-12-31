@@ -1317,5 +1317,57 @@
     "status": "extracted",
     "notes": "Published current readings, credited to Safe Drive Solutions (@SafeDriveSolutions).",
     "measurement_count": 1
+  },
+  {
+    "id": "web-safedrivesolutions-a329s-review",
+    "post_id": null,
+    "title": "Safe Drive Solutions: Viofo A329S / A329T Review",
+    "url": "https://safedrivesolutions.com/blogs/resources/viofo-a329s-a329t-review-hybrid-parking-impact-telephoto",
+    "tester": "Safe Drive Solutions (@SafeDriveSolutions)",
+    "date": null,
+    "images": [],
+    "status": "extracted",
+    "notes": "Published current readings, credited to Safe Drive Solutions (@SafeDriveSolutions).",
+    "measurement_count": 6
+  },
+  {
+    "id": "web-safedrivesolutions-a329s-wake",
+    "post_id": null,
+    "title": "Safe Drive Solutions: Viofo A329S Fast Impact Detection",
+    "url": "https://safedrivesolutions.com/blogs/resources/viofo-a329s-fast-impact-detection-low-power-parking-mode",
+    "tester": "Safe Drive Solutions (@SafeDriveSolutions)",
+    "date": null,
+    "images": [],
+    "status": "extracted",
+    "notes": "Published current readings, credited to Safe Drive Solutions (@SafeDriveSolutions).",
+    "measurement_count": 2
+  },
+  {
+    "id": "web-safedrivesolutions-motion-radar",
+    "post_id": null,
+    "title": "Safe Drive Solutions: Understanding Motion Detection on Dash Cameras",
+    "url": "https://safedrivesolutions.com/blogs/resources/understanding-motion-detection-on-dash-cameras",
+    "tester": "Safe Drive Solutions (@SafeDriveSolutions)",
+    "date": null,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0640/7998/6735/files/understand-motion-detection-on-dash-cameras-current-draw.jpg"
+    ],
+    "status": "extracted",
+    "notes": "Published current readings, credited to Safe Drive Solutions (@SafeDriveSolutions).",
+    "measurement_count": 3
+  },
+  {
+    "id": "web-safedrivesolutions-impact",
+    "post_id": null,
+    "title": "Safe Drive Solutions: Understanding Impact Detection in Dash Cams",
+    "url": "https://safedrivesolutions.com/blogs/resources/understanding_impact_detection_dash_cams",
+    "tester": "Safe Drive Solutions (@SafeDriveSolutions)",
+    "date": null,
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0640/7998/6735/files/blog-understanding-impact-detection-dash-cams-6.webp?v=1797173492"
+    ],
+    "status": "extracted",
+    "notes": "Published current readings, credited to Safe Drive Solutions (@SafeDriveSolutions).",
+    "measurement_count": 2
   }
 ]
