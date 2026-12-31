@@ -15,16 +15,16 @@ VALUES = {  # id suffix: (mA, W at 12.6 V, category, state, mode)
     'energy-saving-recording': (294, 3.7044, 'impact-sleep', 'event-recording', 'Energy Saving Mode (event recording)'),
     'radar-idle': (13, 0.1638, 'radar', 'monitoring', 'Radar Parking Mode'),
     'radar-recording': (296, 3.7296, 'radar', 'event-recording', 'Radar Parking Mode (event recording)'),
-    'motion-idle': (274, 3.4524, 'buffered-event', 'monitoring', 'Motion Detection'),
-    'motion-recording': (275, 3.465, 'buffered-event', 'event-recording', 'Motion Detection (event recording)'),
+    'motion-idle': (274, 3.4524, 'buffered-event', 'monitoring', 'Motion/Impact Detection'),
+    'motion-recording': (275, 3.465, 'buffered-event', 'event-recording', 'Motion/Impact Detection (event recording)'),
     'timelapse-idle': (249, 3.1374, 'time-lapse', 'time-lapse', 'Time Lapse'),
     'timelapse-impact': (249, 3.1374, 'time-lapse', 'event-recording', 'Time Lapse (after impact)'),
 }
 METADATA_UPDATED = ('2026-11-24', '2026-12-31')
 FACT = {'label': 'Vortex Radar parking power, firmware 1.00.06',
-        'value': 'At 12.6 V with the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording; Radar 13 mA idle / 296 mA recording. 2CH front and rear, no cabin camera or LTE module. Motion Detection 274 mA idle / 275 mA recording; Time Lapse 249 mA idle / 249 mA after impact.'}
+        'value': 'At 12.6 V with the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording; Radar 13 mA idle / 296 mA recording. 2CH front and rear, no cabin camera or LTE module. Motion & Impact Detection 274 mA idle / 275 mA recording; Time Lapse 249 mA idle / 249 mA after impact.'}
 SOURCE = {'kind': 'research', 'label': 'Vortex Radar U3000 Pro parking power readings', 'url': URL}
-README_ADDITION = "The [owner Thinkware U3000 Pro power evidence](../docs/data/thinkware-u3000-pro-power-evidence.json) retains eight bench current readings on firmware 1.00.06 at 12.6 V through the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording and Radar 13 mA idle / 296 mA recording, Motion Detection 274 mA idle / 275 mA recording, and Time Lapse 249 mA both idle and after impact. Watts are derived from the stated voltage and current. The setup is 2CH front and rear, with no cabin camera or LTE module connected. rcg530's separate U3000 Pro readings are unchanged.\n\n"
+README_ADDITION = "The [owner Thinkware U3000 Pro power evidence](../docs/data/thinkware-u3000-pro-power-evidence.json) retains eight bench current readings on firmware 1.00.06 at 12.6 V through the 3-wire hardwire cable: Energy Saving 8 mA idle / 294 mA recording and Radar 13 mA idle / 296 mA recording, Motion & Impact Detection 274 mA idle / 275 mA recording, and Time Lapse 249 mA both idle and after impact. Watts are derived from the stated voltage and current. The setup is 2CH front and rear, with no cabin camera or LTE module connected. rcg530's separate U3000 Pro readings are unchanged.\n\n"
 TOUCHED = {'parking/measurements.json', 'parking/sources.json', 'parking/metadata.json',
            f'profiles/{CAMERA}.json', 'docs/data/cameras.json', 'docs/data/parking-measurements.json'}
 
